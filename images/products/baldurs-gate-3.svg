@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" role="img" aria-label="Baldur&#x27;s Gate 3">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#e7eefc"/></linearGradient></defs>
+  <rect width="600" height="560" fill="url(#bg)"/>
+  <rect x="210" y="150" width="180" height="250" rx="14" fill="rgba(47,123,255,0.12)" stroke="#2f7bff" stroke-width="6"/><circle cx="300" cy="275" r="55" fill="none" stroke="#2f7bff" stroke-width="6"/><circle cx="300" cy="275" r="10" fill="#2f7bff"/><rect x="234" y="150" width="14" height="250" fill="#2f7bff" opacity="0.5"/>
+  <text x="300" y="120" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="18" letter-spacing="3" fill="rgba(47,123,255,0.55)">NEXORA</text>
+  <text x="300" y="452" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="#111827">Baldur&#x27;s Gate 3</text>
+</svg>

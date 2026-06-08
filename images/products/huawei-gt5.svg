@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" role="img" aria-label="Huawei Watch GT 5 | 46mm">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#e7eefc"/></linearGradient></defs>
+  <rect width="600" height="560" fill="url(#bg)"/>
+  <rect x="248" y="200" width="104" height="120" rx="26" fill="rgba(47,123,255,0.12)" stroke="#2f7bff" stroke-width="6"/><path d="M268 200 l8-60 48 0 8 60" fill="none" stroke="#2f7bff" stroke-width="6"/><path d="M268 320 l8 60 48 0 8 -60" fill="none" stroke="#2f7bff" stroke-width="6"/><circle cx="300" cy="260" r="26" fill="none" stroke="#2f7bff" stroke-width="4"/>
+  <text x="300" y="120" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="18" letter-spacing="3" fill="rgba(47,123,255,0.55)">NEXORA</text>
+  <text x="300" y="452" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="#111827">Huawei Watch GT 5 | 46mm</text>
+</svg>

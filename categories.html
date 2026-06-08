@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" data-page="categories">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Top header ===== -->
+  <header class="topbar">
+
+    <a class="topbar__logo" href="index.html"><img src="images/ui/logo.svg" alt="NEXORA"></a>
+    <div class="topbar__tools">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      <div class="lang" id="langWrap">
+        <button class="lang__current" id="langBtn" aria-label="Language">
+          <img src="images/flags/en.svg" alt="lang" id="langFlag"><span id="langCode">EN</span>
+        </button>
+        <div class="lang__menu" id="langMenu"><button class="lang__opt" data-lang="ge"><img src="images/flags/ge.svg" alt="ქართული"><span>ქართული</span></button><button class="lang__opt" data-lang="en"><img src="images/flags/en.svg" alt="English"><span>English</span></button><button class="lang__opt" data-lang="ru"><img src="images/flags/ru.svg" alt="Русский"><span>Русский</span></button><button class="lang__opt" data-lang="tr"><img src="images/flags/tr.svg" alt="Türkçe"><span>Türkçe</span></button></div>
+      </div>
+      <a class="icon-btn" href="login.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a class="icon-btn icon-btn--cart" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </header>
+
+  <!-- ===== Search bar (toggled) ===== -->
+  <div class="searchbar" id="searchBar">
+    <form class="searchbar__form" role="search" onsubmit="return false;">
+      <label class="visually-hidden" for="siteSearch">Search</label>
+      <input id="siteSearch" type="search" name="q" placeholder="Search products…" data-i18n-ph="header.search">
+      <button type="submit" class="searchbar__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+    </form>
+  </div>
+
+  <!-- ===== Side drawer (categories) ===== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Categories">
+    <div class="drawer__head"><span data-i18n="cat.title">Categories</span>
+      <button id="drawerClose" class="drawer__close" aria-label="Close">&times;</button></div>
+    <nav class="drawer__nav">
+      <a href="categories.html#phones" data-i18n="cat.phones">Phones</a><a href="categories.html#tablets" data-i18n="cat.tablets">Tablets</a><a href="categories.html#watches" data-i18n="cat.watches">Smart Watches</a><a href="categories.html#computers" data-i18n="cat.computers">Computers</a><a href="categories.html#tv" data-i18n="cat.tv">TV & Monitors</a><a href="categories.html#audio" data-i18n="cat.audio">Audio</a><a href="categories.html#gaming" data-i18n="cat.gaming">Gaming</a><a href="categories.html#accessories" data-i18n="cat.accessories">Accessories</a><a href="categories.html#games" data-i18n="cat.games">PC Games</a>
+    </nav>
+  </aside>
+  <main class="page">
+    <section class="section">
+      <div class="section__head"><h2 data-i18n="cat.title">Categories</h2></div>
+      <div class="chips" id="filterChips"><button class="chip is-active" data-filter="all" data-i18n="cat.all">All</button><button class="chip" data-filter="phones" data-i18n="cat.phones">Phones</button><button class="chip" data-filter="tablets" data-i18n="cat.tablets">Tablets</button><button class="chip" data-filter="watches" data-i18n="cat.watches">Smart Watches</button><button class="chip" data-filter="computers" data-i18n="cat.computers">Computers</button><button class="chip" data-filter="tv" data-i18n="cat.tv">TV & Monitors</button><button class="chip" data-filter="audio" data-i18n="cat.audio">Audio</button><button class="chip" data-filter="gaming" data-i18n="cat.gaming">Gaming</button><button class="chip" data-filter="accessories" data-i18n="cat.accessories">Accessories</button><button class="chip" data-filter="games" data-i18n="cat.games">PC Games</button></div>
+      <div class="grid" id="catGrid">
+      <article class="card" data-category="phones" data-name="apple iphone 17e e-sim | 256gb soft pink" data-id="iphone-17e" data-price="1999">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/iphone-17e.png" alt="Apple iPhone 17e e-SIM | 256GB Soft Pink" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1999 ₾</span> <span class="card__old">2199 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 56 ₾</p>
+          <h3 class="card__name">Apple iPhone 17e e-SIM | 256GB Soft Pink</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="iphone-17e" data-name="Apple iPhone 17e e-SIM | 256GB Soft Pink" data-price="1999">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="apple iphone 16 pro | 256gb titanium" data-id="iphone-16-pro" data-price="2990">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/iphone-16-pro.png" alt="Apple iPhone 16 Pro | 256GB Titanium" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2990 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 83 ₾</p>
+          <h3 class="card__name">Apple iPhone 16 Pro | 256GB Titanium</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="iphone-16-pro" data-name="Apple iPhone 16 Pro | 256GB Titanium" data-price="2990">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="apple iphone 16 | 128gb ultramarine" data-id="iphone-16" data-price="2299">
+        
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/iphone-16.svg" alt="Apple iPhone 16 | 128GB Ultramarine" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2299 ₾</span> <span class="card__old">2499 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 64 ₾</p>
+          <h3 class="card__name">Apple iPhone 16 | 128GB Ultramarine</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="iphone-16" data-name="Apple iPhone 16 | 128GB Ultramarine" data-price="2299">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="samsung galaxy s25 ultra | 256gb titanium" data-id="galaxy-s25-ultra" data-price="2899">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/galaxy-s25-ultra.png" alt="Samsung Galaxy S25 Ultra | 256GB Titanium" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2899 ₾</span> <span class="card__old">3099 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 81 ₾</p>
+          <h3 class="card__name">Samsung Galaxy S25 Ultra | 256GB Titanium</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="galaxy-s25-ultra" data-name="Samsung Galaxy S25 Ultra | 256GB Titanium" data-price="2899">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="samsung galaxy s25 | 128gb navy" data-id="galaxy-s25" data-price="1999">
+        
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/galaxy-s25.svg" alt="Samsung Galaxy S25 | 128GB Navy" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1999 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 56 ₾</p>
+          <h3 class="card__name">Samsung Galaxy S25 | 128GB Navy</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="galaxy-s25" data-name="Samsung Galaxy S25 | 128GB Navy" data-price="1999">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="google pixel 9 pro | 256gb obsidian" data-id="pixel-9-pro" data-price="2499">
+        
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/pixel-9-pro.png" alt="Google Pixel 9 Pro | 256GB Obsidian" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2499 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 69 ₾</p>
+          <h3 class="card__name">Google Pixel 9 Pro | 256GB Obsidian</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="pixel-9-pro" data-name="Google Pixel 9 Pro | 256GB Obsidian" data-price="2499">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="xiaomi 14t pro | 512gb black" data-id="xiaomi-14t-pro" data-price="1599">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/xiaomi-14t-pro.svg" alt="Xiaomi 14T Pro | 512GB Black" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1599 ₾</span> <span class="card__old">1799 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 44 ₾</p>
+          <h3 class="card__name">Xiaomi 14T Pro | 512GB Black</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="xiaomi-14t-pro" data-name="Xiaomi 14T Pro | 512GB Black" data-price="1599">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="phones" data-name="samsung galaxy a56 | 256gb graphite" data-id="galaxy-a56" data-price="1099">
+        
+        <a class="card__media" href="categories.html#phones">
+          <img src="images/products/galaxy-a56.svg" alt="Samsung Galaxy A56 | 256GB Graphite" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1099 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 31 ₾</p>
+          <h3 class="card__name">Samsung Galaxy A56 | 256GB Graphite</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="galaxy-a56" data-name="Samsung Galaxy A56 | 256GB Graphite" data-price="1099">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="apple ipad pro 13&quot; m4 | 256gb" data-id="ipad-pro-13" data-price="2899">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/ipad-pro-13.png" alt="Apple iPad Pro 13&quot; M4 | 256GB" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2899 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 81 ₾</p>
+          <h3 class="card__name">Apple iPad Pro 13&quot; M4 | 256GB</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="ipad-pro-13" data-name="Apple iPad Pro 13&quot; M4 | 256GB" data-price="2899">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="apple ipad air 11&quot; m3 | 128gb" data-id="ipad-air-11" data-price="1799">
+        
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/ipad-air-11.svg" alt="Apple iPad Air 11&quot; M3 | 128GB" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1799 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 50 ₾</p>
+          <h3 class="card__name">Apple iPad Air 11&quot; M3 | 128GB</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="ipad-air-11" data-name="Apple iPad Air 11&quot; M3 | 128GB" data-price="1799">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="apple ipad 10th gen | 64gb blue" data-id="ipad-10" data-price="999">
+        
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/ipad-10.svg" alt="Apple iPad 10th gen | 64GB Blue" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">999 ₾</span> <span class="card__old">1099 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 28 ₾</p>
+          <h3 class="card__name">Apple iPad 10th gen | 64GB Blue</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="ipad-10" data-name="Apple iPad 10th gen | 64GB Blue" data-price="999">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="samsung galaxy tab s10 ultra | 256gb" data-id="tab-s10-ultra" data-price="2799">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/tab-s10-ultra.svg" alt="Samsung Galaxy Tab S10 Ultra | 256GB" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2799 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 78 ₾</p>
+          <h3 class="card__name">Samsung Galaxy Tab S10 Ultra | 256GB</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="tab-s10-ultra" data-name="Samsung Galaxy Tab S10 Ultra | 256GB" data-price="2799">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="samsung galaxy tab s10 fe | 128gb" data-id="tab-s10-fe" data-price="1299">
+        
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/tab-s10-fe.svg" alt="Samsung Galaxy Tab S10 FE | 128GB" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1299 ₾</span> <span class="card__old">1449 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 36 ₾</p>
+          <h3 class="card__name">Samsung Galaxy Tab S10 FE | 128GB</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="tab-s10-fe" data-name="Samsung Galaxy Tab S10 FE | 128GB" data-price="1299">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="xiaomi pad 7 pro | 256gb green" data-id="xiaomi-pad-7" data-price="1099">
+        
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/xiaomi-pad-7.svg" alt="Xiaomi Pad 7 Pro | 256GB Green" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1099 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 31 ₾</p>
+          <h3 class="card__name">Xiaomi Pad 7 Pro | 256GB Green</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="xiaomi-pad-7" data-name="Xiaomi Pad 7 Pro | 256GB Green" data-price="1099">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tablets" data-name="lenovo tab p12 | 128gb storm grey" data-id="lenovo-tab-p12" data-price="749">
+        
+        <a class="card__media" href="categories.html#tablets">
+          <img src="images/products/lenovo-tab-p12.svg" alt="Lenovo Tab P12 | 128GB Storm Grey" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">749 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 21 ₾</p>
+          <h3 class="card__name">Lenovo Tab P12 | 128GB Storm Grey</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="lenovo-tab-p12" data-name="Lenovo Tab P12 | 128GB Storm Grey" data-price="749">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="watches" data-name="apple watch series 10 | 46mm" data-id="apple-watch-10" data-price="1199">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#watches">
+          <img src="images/products/apple-watch-10.png" alt="Apple Watch Series 10 | 46mm" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1199 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 33 ₾</p>
+          <h3 class="card__name">Apple Watch Series 10 | 46mm</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="apple-watch-10" data-name="Apple Watch Series 10 | 46mm" data-price="1199">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="watches" data-name="apple watch ultra 2 | 49mm titanium" data-id="apple-watch-ultra-2" data-price="2099">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#watches">
+          <img src="images/products/apple-watch-ultra-2.svg" alt="Apple Watch Ultra 2 | 49mm Titanium" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2099 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 58 ₾</p>
+          <h3 class="card__name">Apple Watch Ultra 2 | 49mm Titanium</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="apple-watch-ultra-2" data-name="Apple Watch Ultra 2 | 49mm Titanium" data-price="2099">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="watches" data-name="samsung galaxy watch 7 | 44mm" data-id="galaxy-watch-7" data-price="899">
+        
+        <a class="card__media" href="categories.html#watches">
+          <img src="images/products/galaxy-watch-7.svg" alt="Samsung Galaxy Watch 7 | 44mm" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">899 ₾</span> <span class="card__old">999 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 25 ₾</p>
+          <h3 class="card__name">Samsung Galaxy Watch 7 | 44mm</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="galaxy-watch-7" data-name="Samsung Galaxy Watch 7 | 44mm" data-price="899">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="watches" data-name="garmin fenix 8 | 47mm sapphire" data-id="garmin-fenix-8" data-price="2499">
+        
+        <a class="card__media" href="categories.html#watches">
+          <img src="images/products/garmin-fenix-8.svg" alt="Garmin Fenix 8 | 47mm Sapphire" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2499 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 69 ₾</p>
+          <h3 class="card__name">Garmin Fenix 8 | 47mm Sapphire</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="garmin-fenix-8" data-name="Garmin Fenix 8 | 47mm Sapphire" data-price="2499">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="watches" data-name="xiaomi watch s4 | 46mm" data-id="xiaomi-watch-s4" data-price="549">
+        
+        <a class="card__media" href="categories.html#watches">
+          <img src="images/products/xiaomi-watch-s4.svg" alt="Xiaomi Watch S4 | 46mm" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">549 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 15 ₾</p>
+          <h3 class="card__name">Xiaomi Watch S4 | 46mm</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="xiaomi-watch-s4" data-name="Xiaomi Watch S4 | 46mm" data-price="549">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="watches" data-name="huawei watch gt 5 | 46mm" data-id="huawei-gt5" data-price="699">
+        
+        <a class="card__media" href="categories.html#watches">
+          <img src="images/products/huawei-gt5.svg" alt="Huawei Watch GT 5 | 46mm" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">699 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 19 ₾</p>
+          <h3 class="card__name">Huawei Watch GT 5 | 46mm</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="huawei-gt5" data-name="Huawei Watch GT 5 | 46mm" data-price="699">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="asus rog strix g16 | rtx 4070 · i9" data-id="rog-strix-g16" data-price="4899">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/rog-strix-g16.png" alt="ASUS ROG Strix G16 | RTX 4070 · i9" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">4899 ₾</span> <span class="card__old">5299 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 136 ₾</p>
+          <h3 class="card__name">ASUS ROG Strix G16 | RTX 4070 · i9</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="rog-strix-g16" data-name="ASUS ROG Strix G16 | RTX 4070 · i9" data-price="4899">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="lenovo legion 5 | rtx 4060 · ryzen 7" data-id="legion-5" data-price="3499">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/legion-5.png" alt="Lenovo Legion 5 | RTX 4060 · Ryzen 7" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">3499 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 97 ₾</p>
+          <h3 class="card__name">Lenovo Legion 5 | RTX 4060 · Ryzen 7</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="legion-5" data-name="Lenovo Legion 5 | RTX 4060 · Ryzen 7" data-price="3499">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="msi cyborg 15 | rtx 4060 · i7" data-id="msi-cyborg-15" data-price="2799">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/msi-cyborg-15.svg" alt="MSI Cyborg 15 | RTX 4060 · i7" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2799 ₾</span> <span class="card__old">2999 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 78 ₾</p>
+          <h3 class="card__name">MSI Cyborg 15 | RTX 4060 · i7</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="msi-cyborg-15" data-name="MSI Cyborg 15 | RTX 4060 · i7" data-price="2799">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="acer nitro v15 | rtx 4050 · i5" data-id="acer-nitro-v15" data-price="2199">
+        
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/acer-nitro-v15.svg" alt="Acer Nitro V15 | RTX 4050 · i5" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2199 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 61 ₾</p>
+          <h3 class="card__name">Acer Nitro V15 | RTX 4050 · i5</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="acer-nitro-v15" data-name="Acer Nitro V15 | RTX 4050 · i5" data-price="2199">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="apple macbook air 13&quot; m3 | 256gb" data-id="macbook-air-m3" data-price="2799">
+        
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/macbook-air-m3.png" alt="Apple MacBook Air 13&quot; M3 | 256GB" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2799 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 78 ₾</p>
+          <h3 class="card__name">Apple MacBook Air 13&quot; M3 | 256GB</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="macbook-air-m3" data-name="Apple MacBook Air 13&quot; M3 | 256GB" data-price="2799">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="asus vivobook 15 | i5 · office" data-id="vivobook-15" data-price="1499">
+        
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/vivobook-15.svg" alt="ASUS Vivobook 15 | i5 · Office" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1499 ₾</span> <span class="card__old">1699 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 42 ₾</p>
+          <h3 class="card__name">ASUS Vivobook 15 | i5 · Office</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="vivobook-15" data-name="ASUS Vivobook 15 | i5 · Office" data-price="1499">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="hp pavilion 14 | ryzen 5" data-id="hp-pavilion-14" data-price="1699">
+        
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/hp-pavilion-14.svg" alt="HP Pavilion 14 | Ryzen 5" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1699 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 47 ₾</p>
+          <h3 class="card__name">HP Pavilion 14 | Ryzen 5</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="hp-pavilion-14" data-name="HP Pavilion 14 | Ryzen 5" data-price="1699">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="computers" data-name="dell inspiron 15 | i3 · office" data-id="dell-inspiron-15" data-price="1099">
+        
+        <a class="card__media" href="categories.html#computers">
+          <img src="images/products/dell-inspiron-15.svg" alt="Dell Inspiron 15 | i3 · Office" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1099 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 31 ₾</p>
+          <h3 class="card__name">Dell Inspiron 15 | i3 · Office</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="dell-inspiron-15" data-name="Dell Inspiron 15 | i3 · Office" data-price="1099">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tv" data-name="samsung 55&quot; neo qled 4k" data-id="samsung-neo-qled-55" data-price="2799">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#tv">
+          <img src="images/products/samsung-neo-qled-55.png" alt="Samsung 55&quot; Neo QLED 4K" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2799 ₾</span> <span class="card__old">3199 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 78 ₾</p>
+          <h3 class="card__name">Samsung 55&quot; Neo QLED 4K</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="samsung-neo-qled-55" data-name="Samsung 55&quot; Neo QLED 4K" data-price="2799">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tv" data-name="lg oled c4 55&quot; 4k" data-id="lg-oled-c4-55" data-price="3499">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#tv">
+          <img src="images/products/lg-oled-c4-55.svg" alt="LG OLED C4 55&quot; 4K" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">3499 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 97 ₾</p>
+          <h3 class="card__name">LG OLED C4 55&quot; 4K</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="lg-oled-c4-55" data-name="LG OLED C4 55&quot; 4K" data-price="3499">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tv" data-name="xiaomi tv a 50&quot; 4k" data-id="xiaomi-tv-a-50" data-price="1199">
+        
+        <a class="card__media" href="categories.html#tv">
+          <img src="images/products/xiaomi-tv-a-50.svg" alt="Xiaomi TV A 50&quot; 4K" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1199 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 33 ₾</p>
+          <h3 class="card__name">Xiaomi TV A 50&quot; 4K</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="xiaomi-tv-a-50" data-name="Xiaomi TV A 50&quot; 4K" data-price="1199">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tv" data-name="samsung odyssey g6 27&quot; 240hz" data-id="odyssey-g6-27" data-price="1399">
+        
+        <a class="card__media" href="categories.html#tv">
+          <img src="images/products/odyssey-g6-27.png" alt="Samsung Odyssey G6 27&quot; 240Hz" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1399 ₾</span> <span class="card__old">1599 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 39 ₾</p>
+          <h3 class="card__name">Samsung Odyssey G6 27&quot; 240Hz</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="odyssey-g6-27" data-name="Samsung Odyssey G6 27&quot; 240Hz" data-price="1399">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tv" data-name="lg ultragear 27&quot; 165hz" data-id="ultragear-27" data-price="899">
+        
+        <a class="card__media" href="categories.html#tv">
+          <img src="images/products/ultragear-27.svg" alt="LG UltraGear 27&quot; 165Hz" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">899 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 25 ₾</p>
+          <h3 class="card__name">LG UltraGear 27&quot; 165Hz</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="ultragear-27" data-name="LG UltraGear 27&quot; 165Hz" data-price="899">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="tv" data-name="dell 24&quot; ips monitor" data-id="dell-24-ips" data-price="549">
+        
+        <a class="card__media" href="categories.html#tv">
+          <img src="images/products/dell-24-ips.svg" alt="Dell 24&quot; IPS Monitor" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">549 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 15 ₾</p>
+          <h3 class="card__name">Dell 24&quot; IPS Monitor</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="dell-24-ips" data-name="Dell 24&quot; IPS Monitor" data-price="549">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="audio" data-name="apple airpods pro 3" data-id="airpods-pro-3" data-price="749">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#audio">
+          <img src="images/products/airpods-pro-3.png" alt="Apple AirPods Pro 3" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">749 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 21 ₾</p>
+          <h3 class="card__name">Apple AirPods Pro 3</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="airpods-pro-3" data-name="Apple AirPods Pro 3" data-price="749">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="audio" data-name="sony wh-1000xm6" data-id="sony-xm6" data-price="1099">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#audio">
+          <img src="images/products/sony-xm6.svg" alt="Sony WH-1000XM6" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1099 ₾</span> <span class="card__old">1199 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 31 ₾</p>
+          <h3 class="card__name">Sony WH-1000XM6</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="sony-xm6" data-name="Sony WH-1000XM6" data-price="1099">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="audio" data-name="samsung galaxy buds3 pro" data-id="buds3-pro" data-price="549">
+        
+        <a class="card__media" href="categories.html#audio">
+          <img src="images/products/buds3-pro.svg" alt="Samsung Galaxy Buds3 Pro" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">549 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 15 ₾</p>
+          <h3 class="card__name">Samsung Galaxy Buds3 Pro</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="buds3-pro" data-name="Samsung Galaxy Buds3 Pro" data-price="549">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="audio" data-name="jbl charge 6 speaker" data-id="jbl-charge-6" data-price="449">
+        
+        <a class="card__media" href="categories.html#audio">
+          <img src="images/products/jbl-charge-6.png" alt="JBL Charge 6 Speaker" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">449 ₾</span> <span class="card__old">499 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 12 ₾</p>
+          <h3 class="card__name">JBL Charge 6 Speaker</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="jbl-charge-6" data-name="JBL Charge 6 Speaker" data-price="449">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="audio" data-name="marshall stanmore iii" data-id="marshall-stanmore-3" data-price="1199">
+        
+        <a class="card__media" href="categories.html#audio">
+          <img src="images/products/marshall-stanmore-3.svg" alt="Marshall Stanmore III" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1199 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 33 ₾</p>
+          <h3 class="card__name">Marshall Stanmore III</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="marshall-stanmore-3" data-name="Marshall Stanmore III" data-price="1199">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="audio" data-name="bose quietcomfort ultra" data-id="bose-qc-ultra" data-price="1299">
+        
+        <a class="card__media" href="categories.html#audio">
+          <img src="images/products/bose-qc-ultra.svg" alt="Bose QuietComfort Ultra" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1299 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 36 ₾</p>
+          <h3 class="card__name">Bose QuietComfort Ultra</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="bose-qc-ultra" data-name="Bose QuietComfort Ultra" data-price="1299">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="sony playstation 5 pro" data-id="ps5-pro" data-price="2299">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/ps5-pro.png" alt="Sony PlayStation 5 Pro" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">2299 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 64 ₾</p>
+          <h3 class="card__name">Sony PlayStation 5 Pro</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="ps5-pro" data-name="Sony PlayStation 5 Pro" data-price="2299">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="xbox series x | 1tb" data-id="xbox-series-x" data-price="1499">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/xbox-series-x.png" alt="Xbox Series X | 1TB" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">1499 ₾</span> <span class="card__old">1699 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 42 ₾</p>
+          <h3 class="card__name">Xbox Series X | 1TB</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="xbox-series-x" data-name="Xbox Series X | 1TB" data-price="1499">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="sony dualsense controller" data-id="dualsense" data-price="229">
+        
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/dualsense.svg" alt="Sony DualSense Controller" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">229 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 6 ₾</p>
+          <h3 class="card__name">Sony DualSense Controller</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="dualsense" data-name="Sony DualSense Controller" data-price="229">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="logitech g pro x superlight 2" data-id="gpro-superlight-2" data-price="449">
+        
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/gpro-superlight-2.svg" alt="Logitech G Pro X Superlight 2" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">449 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 12 ₾</p>
+          <h3 class="card__name">Logitech G Pro X Superlight 2</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="gpro-superlight-2" data-name="Logitech G Pro X Superlight 2" data-price="449">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="razer blackshark v2 pro" data-id="blackshark-v2-pro" data-price="549">
+        
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/blackshark-v2-pro.svg" alt="Razer BlackShark V2 Pro" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">549 ₾</span> <span class="card__old">599 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 15 ₾</p>
+          <h3 class="card__name">Razer BlackShark V2 Pro</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="blackshark-v2-pro" data-name="Razer BlackShark V2 Pro" data-price="549">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="steelseries apex pro tkl" data-id="apex-pro-tkl" data-price="699">
+        
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/apex-pro-tkl.svg" alt="SteelSeries Apex Pro TKL" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">699 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 19 ₾</p>
+          <h3 class="card__name">SteelSeries Apex Pro TKL</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="apex-pro-tkl" data-name="SteelSeries Apex Pro TKL" data-price="699">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="gaming" data-name="razer kraken v4 headset" data-id="kraken-v4" data-price="399">
+        
+        <a class="card__media" href="categories.html#gaming">
+          <img src="images/products/kraken-v4.svg" alt="Razer Kraken V4 Headset" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">399 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 11 ₾</p>
+          <h3 class="card__name">Razer Kraken V4 Headset</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="kraken-v4" data-name="Razer Kraken V4 Headset" data-price="399">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessories" data-name="iphone 16 pro silicone case" data-id="iphone-case" data-price="149">
+        
+        <a class="card__media" href="categories.html#accessories">
+          <img src="images/products/iphone-case.svg" alt="iPhone 16 Pro Silicone Case" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">149 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 4 ₾</p>
+          <h3 class="card__name">iPhone 16 Pro Silicone Case</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="iphone-case" data-name="iPhone 16 Pro Silicone Case" data-price="149">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessories" data-name="samsung 25w charger" data-id="samsung-25w" data-price="79">
+        
+        <a class="card__media" href="categories.html#accessories">
+          <img src="images/products/samsung-25w.svg" alt="Samsung 25W Charger" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">79 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 2 ₾</p>
+          <h3 class="card__name">Samsung 25W Charger</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="samsung-25w" data-name="Samsung 25W Charger" data-price="79">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessories" data-name="tempered glass protector 9h" data-id="tempered-glass" data-price="39">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#accessories">
+          <img src="images/products/tempered-glass.png" alt="Tempered Glass Protector 9H" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">39 ₾</span> <span class="card__old">49 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 1 ₾</p>
+          <h3 class="card__name">Tempered Glass Protector 9H</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="tempered-glass" data-name="Tempered Glass Protector 9H" data-price="39">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessories" data-name="anker powercore 20000mah" data-id="anker-20000" data-price="149">
+        
+        <a class="card__media" href="categories.html#accessories">
+          <img src="images/products/anker-20000.png" alt="Anker PowerCore 20000mAh" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">149 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 4 ₾</p>
+          <h3 class="card__name">Anker PowerCore 20000mAh</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="anker-20000" data-name="Anker PowerCore 20000mAh" data-price="149">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessories" data-name="baseus 100w usb-c cable" data-id="baseus-100w" data-price="49">
+        
+        <a class="card__media" href="categories.html#accessories">
+          <img src="images/products/baseus-100w.svg" alt="Baseus 100W USB-C Cable" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">49 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 1 ₾</p>
+          <h3 class="card__name">Baseus 100W USB-C Cable</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="baseus-100w" data-name="Baseus 100W USB-C Cable" data-price="49">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessories" data-name="laptop sleeve 15&quot;" data-id="laptop-sleeve" data-price="69">
+        
+        <a class="card__media" href="categories.html#accessories">
+          <img src="images/products/laptop-sleeve.svg" alt="Laptop Sleeve 15&quot;" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">69 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 2 ₾</p>
+          <h3 class="card__name">Laptop Sleeve 15&quot;</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="laptop-sleeve" data-name="Laptop Sleeve 15&quot;" data-price="69">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="games" data-name="cyberpunk 2077: ultimate edition" data-id="cyberpunk-2077" data-price="129">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#games">
+          <img src="images/products/cyberpunk-2077.png" alt="Cyberpunk 2077: Ultimate Edition" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">129 ₾</span> <span class="card__old">149 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 4 ₾</p>
+          <h3 class="card__name">Cyberpunk 2077: Ultimate Edition</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="cyberpunk-2077" data-name="Cyberpunk 2077: Ultimate Edition" data-price="129">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="games" data-name="ea sports fc 26" data-id="ea-fc-26" data-price="159">
+        <span class="card__badge" data-i18n="card.best">BEST PRICE</span>
+        <a class="card__media" href="categories.html#games">
+          <img src="images/products/ea-fc-26.png" alt="EA Sports FC 26" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">159 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 4 ₾</p>
+          <h3 class="card__name">EA Sports FC 26</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="ea-fc-26" data-name="EA Sports FC 26" data-price="159">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="games" data-name="hogwarts legacy" data-id="hogwarts-legacy" data-price="99">
+        
+        <a class="card__media" href="categories.html#games">
+          <img src="images/products/hogwarts-legacy.svg" alt="Hogwarts Legacy" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">99 ₾</span> <span class="card__old">129 ₾</span></p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 3 ₾</p>
+          <h3 class="card__name">Hogwarts Legacy</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="hogwarts-legacy" data-name="Hogwarts Legacy" data-price="99">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="games" data-name="call of duty: black ops 7" data-id="cod-bo7" data-price="169">
+        
+        <a class="card__media" href="categories.html#games">
+          <img src="images/products/cod-bo7.png" alt="Call of Duty: Black Ops 7" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">169 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 5 ₾</p>
+          <h3 class="card__name">Call of Duty: Black Ops 7</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="cod-bo7" data-name="Call of Duty: Black Ops 7" data-price="169">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="games" data-name="baldur&#x27;s gate 3" data-id="baldurs-gate-3" data-price="119">
+        
+        <a class="card__media" href="categories.html#games">
+          <img src="images/products/baldurs-gate-3.svg" alt="Baldur&#x27;s Gate 3" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">119 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 3 ₾</p>
+          <h3 class="card__name">Baldur&#x27;s Gate 3</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="baldurs-gate-3" data-name="Baldur&#x27;s Gate 3" data-price="119">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="games" data-name="elden ring: shadow of the erdtree" data-id="elden-ring-dlc" data-price="139">
+        
+        <a class="card__media" href="categories.html#games">
+          <img src="images/products/elden-ring-dlc.svg" alt="Elden Ring: Shadow of the Erdtree" loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__price"><span class="card__new">139 ₾</span> </p>
+          <p class="card__monthly"><span data-i18n="card.monthly">monthly from</span> 4 ₾</p>
+          <h3 class="card__name">Elden Ring: Shadow of the Erdtree</h3>
+          <div class="card__actions">
+            <button class="card__cmp" aria-label="Compare" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+            <button class="card__add" data-id="elden-ring-dlc" data-name="Elden Ring: Shadow of the Erdtree" data-price="139">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L23 7H6"/></svg><span data-i18n="card.add">Add</span>
+            </button>
+          </div>
+        </div>
+      </article></div>
+      <p class="noresult" id="noResult" hidden data-i18n="cat.none">No products found.</p>
+    </section>
+  </main>
+  <!-- ===== Bottom navigation (fixed) ===== -->
+  <nav class="bottomnav" aria-label="Primary">
+    <a href="index.html" class="bottomnav__item"><span class="bottomnav__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-i18n="nav.main">Main</span></a>
+    <a href="categories.html" class="bottomnav__item is-active"><span class="bottomnav__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M20 20l2 2"/></svg></span><span data-i18n="nav.categories">Categories</span></a>
+    <a href="promotions.html" class="bottomnav__item bottomnav__item--promo"><span class="bottomnav__pct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><span data-i18n="nav.promotions">Promotions</span></a>
+    <a href="compare.html" class="bottomnav__item"><span class="bottomnav__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span data-i18n="nav.compare">Compare</span></a>
+    <a href="login.html" class="bottomnav__item"><span class="bottomnav__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span data-i18n="nav.login">Log In</span></a>
+  </nav>
+
+<footer class="footer">
+    <div class="footer__top">
+      <div class="footer__col footer__col--brand">
+        <img class="footer__logo" src="images/ui/logo.svg" alt="NEXORA">
+        <p class="footer__about">Georgia's destination for the latest phones, laptops, gaming gear and smart tech — at the best prices.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.2c0-.9.3-1.5 1.6-1.5H17V.1C16.6 0 15.7 0 14.8 0 12.7 0 11.3 1.3 11.3 3.7V6H8.5v3h2.8v9h2.7V9z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7 8 8.2 10h-6.4l-5-6.1L7.5 21H4.5l7.5-8.6L4 3h6.5l4.5 5.6L17.5 3zm-1.1 16h1.7L8 4.8H6.2L16.4 19z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+        </div>
+      </div>
+ 
+      <div class="footer__col">
+        <h4 class="footer__title" data-i18n="foot.shop">Shop</h4>
+        <ul class="footer__links">
+          <li><a href="categories.html#phones" data-i18n="cat.phones">Phones</a></li>
+          <li><a href="categories.html#computers" data-i18n="cat.computers">Computers</a></li>
+          <li><a href="categories.html#gaming" data-i18n="cat.gaming">Gaming</a></li>
+          <li><a href="promotions.html" data-i18n="nav.promotions">Promotions</a></li>
+        </ul>
+      </div>
+ 
+      <div class="footer__col">
+        <h4 class="footer__title" data-i18n="foot.company">Company</h4>
+        <ul class="footer__links">
+          <li><a href="#" data-i18n="foot.about">About us</a></li>
+          <li><a href="#" data-i18n="foot.careers">Careers</a></li>
+          <li><a href="#" data-i18n="foot.stores">Stores</a></li>
+          <li><a href="#" data-i18n="foot.blog">Blog</a></li>
+        </ul>
+      </div>
+ 
+      <div class="footer__col">
+        <h4 class="footer__title" data-i18n="foot.support">Support</h4>
+        <ul class="footer__links">
+          <li><a href="#" data-i18n="foot.help">Help center</a></li>
+          <li><a href="#" data-i18n="foot.delivery">Delivery</a></li>
+          <li><a href="#" data-i18n="foot.warranty">Warranty</a></li>
+          <li><a href="#" data-i18n="foot.contact">Contact</a></li>
+        </ul>
+      </div>
+ 
+      <div class="footer__col footer__col--news">
+        <h4 class="footer__title" data-i18n="foot.news">Stay in the loop</h4>
+        <p class="footer__about" data-i18n="foot.news_sub">Deals & new arrivals, straight to your inbox.</p>
+        <form class="footer__news" onsubmit="return false;">
+          <label class="visually-hidden" for="footEmail">Email</label>
+          <input id="footEmail" type="email" placeholder="Email address" data-i18n-ph="foot.email">
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+        <p class="footer__contact">Tbilisi, Georgia &nbsp;·&nbsp; hello@nexora.ge</p>
+      </div>
+    </div>
+ 
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 NEXORA · <span data-i18n="login.tagline">Technology for a better future</span></p>
+      <div class="footer__legal">
+        <a href="#" data-i18n="foot.privacy">Privacy</a>
+        <a href="#" data-i18n="foot.terms">Terms</a>
+        <a href="#" data-i18n="foot.cookies">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

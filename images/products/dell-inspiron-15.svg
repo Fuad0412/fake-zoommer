@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" role="img" aria-label="Dell Inspiron 15 | i3 · Office">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#e7eefc"/></linearGradient></defs>
+  <rect width="600" height="560" fill="url(#bg)"/>
+  <rect x="200" y="160" width="200" height="130" rx="10" fill="rgba(47,123,255,0.12)" stroke="#2f7bff" stroke-width="6"/><path d="M170 300 l260 0 30 40 -320 0 z" fill="rgba(47,123,255,0.12)" stroke="#2f7bff" stroke-width="6"/>
+  <text x="300" y="120" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="18" letter-spacing="3" fill="rgba(47,123,255,0.55)">NEXORA</text>
+  <text x="300" y="452" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="#111827">Dell Inspiron 15 | i3 ·</text><text x="300" y="478" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="#111827">Office</text>
+</svg>

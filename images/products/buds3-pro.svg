@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" role="img" aria-label="Samsung Galaxy Buds3 Pro">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#e7eefc"/></linearGradient></defs>
+  <rect width="600" height="560" fill="url(#bg)"/>
+  <path d="M180 300 a120 120 0 0 1 240 0" fill="none" stroke="#2f7bff" stroke-width="10"/><rect x="160" y="290" width="46" height="90" rx="16" fill="rgba(47,123,255,0.12)" stroke="#2f7bff" stroke-width="6"/><rect x="394" y="290" width="46" height="90" rx="16" fill="rgba(47,123,255,0.12)" stroke="#2f7bff" stroke-width="6"/>
+  <text x="300" y="120" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="18" letter-spacing="3" fill="rgba(47,123,255,0.55)">NEXORA</text>
+  <text x="300" y="452" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="#111827">Samsung Galaxy Buds3 Pro</text>
+</svg>

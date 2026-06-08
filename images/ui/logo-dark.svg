@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 96" role="img" aria-label="NEXORA">
+  <style>
+    .nx{font-family:'Oxanium','Segoe UI',Arial,sans-serif;font-weight:700;font-size:60px;letter-spacing:10px;fill:#0a1424}
+  </style>
+  <!-- left half ends ~34px before centre -->
+  <text x="190" y="66" text-anchor="end" class="nx">NE</text>
+  <!-- right half starts ~34px after centre -->
+  <text x="270" y="66" text-anchor="start" class="nx">ORA</text>
+  <!-- stylised blue X: two crossing diagonal blades -->
+  <path d="M202 14 L216 14 L258 82 L244 82 Z" fill="#2f7bff"/>
+  <path d="M258 14 L244 14 L202 82 L216 82 Z" fill="#2f7bff"/>
+</svg>
